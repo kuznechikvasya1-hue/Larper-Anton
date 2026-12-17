@@ -16,13 +16,18 @@ def change_color(label, window):
     inv_color = f"#{255 - r:02x}{255 - g:02x}{255 - b:02x}"
     label.config(bg=color, fg=inv_color)
     window.configure(bg=color)
+    button.config(activebackground=color, activeforeground=inv_color)
+    second_button.config(activebackground=color, activeforeground=inv_color)
+    third_button.config(activebackground=color, activeforeground=inv_color)
     #root.after(50, lambda: change_color(colored_lable, root))
 
 def change_text(label):
     text_lab = ""
     for x in range(20):
         text_lab += random.choice(list("абвгдеёжзийклмнопрстуфхцчшщъыьэюя "))
-    label.config(text=f"{random.randint(-100, 100)}")
+    text_num = random.randint(-100, 100)
+    text_on_label = random.choice([text_num, text_lab])
+    label.config(text=f"{text_on_label}")
 
 button = tk.Button(root, width= 16, text="Поменять цвет", command=lambda: change_color(colored_lable, root))
 button.pack()

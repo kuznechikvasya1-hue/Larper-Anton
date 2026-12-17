@@ -8,16 +8,28 @@ root.title("Камень ножницы бумага")
 list_of_picks = ["камень", "ножницы", "бумага"]
 score = [0]
 
+def confirm_leave():
+    confirmer = tk.Toplevel()
+    confirmer.geometry("250x100")
+    confirmer.title("выход")
+    leave_button = tk.Button(confirmer, text="Выйти", width=10, height=1, command=root.destroy, activebackground="black", activeforeground="white")
+    cancel_button = tk.Button(confirmer, text="Отмена", width=10, height=1, command=confirmer.destroy, activebackground="black", activeforeground="white")
+    text_label = tk.Label(confirmer, text="Вы уверены, что хотите выйти?")
+    text_label.pack(pady=15)
+    leave_button.pack(side="right",padx=20)
+    cancel_button.pack(side="left",padx=20)
+
+
 score_label = tk.Label(root, text=f"Счёт: {score[0]}", fg="#05a300", font=("Arial", 20))
-button_leave = tk.Button(root, text="покинуть игру", width=14, height=2, font=("Arial", 12), command=root.destroy)
+button_leave = tk.Button(root, text="покинуть игру", width=14, height=2, font=("Arial", 12), command=confirm_leave, activebackground="black", activeforeground="white")
 game_canvas = tk.Canvas(root, width=800, height=600, bg="#05a300")
 game_canvas.pack(anchor="s")
 score_label.pack(pady=35, padx=40, anchor="sw", side="left")
 button_leave.pack(side="right", anchor="se", padx=50, pady=30)
 round_label = tk.Label(game_canvas, text="Ничья! ты выбрал ножницы, и компьютер выбрал ножницы", bg="#05a300", fg="#ffffff", font=("Arial", 20))
-button_rock = tk.Button(game_canvas, text="камень", width=10, height=2, font=("Arial", 18), command=lambda: game_backend(0))
-button_scissors = tk.Button(game_canvas, text="ножницы", width=10, height=2, font=("Arial", 18), command=lambda: game_backend(1))
-button_paper = tk.Button(game_canvas, text="бумага", width=10, height=2, font=("Arial", 18), command=lambda: game_backend(2))
+button_rock = tk.Button(game_canvas, text="камень", width=10, height=2, font=("Arial", 18), command=lambda: game_backend(0), activebackground="black", activeforeground="white")
+button_scissors = tk.Button(game_canvas, text="ножницы", width=10, height=2, font=("Arial", 18), command=lambda: game_backend(1), activebackground="black", activeforeground="white")
+button_paper = tk.Button(game_canvas, text="бумага", width=10, height=2, font=("Arial", 18), command=lambda: game_backend(2), activebackground="black", activeforeground="white")
 game_canvas.create_window(400, 250, window=button_rock)
 game_canvas.create_window(400, 350, window=button_scissors)
 game_canvas.create_window(400, 450, window=button_paper)
