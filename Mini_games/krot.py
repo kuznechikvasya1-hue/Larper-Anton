@@ -3,7 +3,7 @@ import random as rm
 
 moles = []
 score = [0]
-seconds = [1]
+seconds = [80]
 timer_finished = [False]
 
 root = tk.Tk()
